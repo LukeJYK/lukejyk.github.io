@@ -1,4 +1,35 @@
-# personal-website
+# lukejyk.github.io
+
+Personal academic website of Yankai (Luke) Jiang: https://lukejyk.github.io/
+
+## How it works
+
+The site is plain static HTML that GitHub Pages serves straight from `master`. There is no build step. It was first generated from the [al-folio](https://github.com/alshedivat/al-folio) Jekyll theme, and the pages are now edited by hand.
+
+| File | Page |
+|---|---|
+| `index.html` | Home: bio, news, selected publications |
+| `publications.html` | Full publication list |
+| `experience.html` | Education, talks, services, awards, teaching |
+| `misc.html` | Personal notes and autograph gallery |
+| `404.html` | Not-found page (redirects home) |
+
+Each page has its own copy of the `<head>`, nav bar and footer. A change to any of these has to be made in every page.
+
+- Styles: `assets/css/main.css`. After editing it, bump the `?v=` number in each page's stylesheet link so browsers fetch the new file.
+- Images: `assets/img/`. Keep images at roughly twice their display size: publication thumbnails 600 px wide, autograph photos 700 px tall.
+- Slides and papers: `assets/pdf/`.
+- When adding or removing a page, also update `sitemap.xml`.
+
+## Preview locally
+
+```sh
+python3 -m http.server 8000
+# open http://localhost:8000
+```
+
+## Notes (original)
+
 new 介于之前建站的源码没有保存，这次相比之前记录一下建站过程（修改模板的过程）。
 
 主要分为两部分，其一是个人偏学术的个人主页，其二则是个人的随笔博客以及一些音乐电影书籍的感悟，给科研学习生活增加一些调味剂。
