@@ -9,13 +9,13 @@
   --global-bg-color: #f7f4ee;
   --global-code-bg-color: rgba(31, 111, 120, 0.08);
   --global-text-color: #000000;
-  --global-text-color-light: #828282;
+  --global-text-color-light: #696969;
   --global-theme-color: #1f6f78;
   --global-hover-color: #2f8a94;
   --global-footer-bg-color: #1C1C1D;
   --global-footer-text-color: #e8e8e8;
   --global-footer-link-color: #ffffff;
-  --global-distill-app-color: #828282;
+  --global-distill-app-color: #696969;
   --global-divider-color: rgba(0,0,0,.1);
   --global-card-bg-color: #ffffff;
 }
