@@ -18,37 +18,24 @@
   --global-distill-app-color: #696969;
   --global-divider-color: rgba(0,0,0,.1);
   --global-card-bg-color: #ffffff;
-}
-:root .fa-sun {
-  display: none;
-}
-:root .fa-moon {
-  padding-left: 10px;
-  padding-top: 12px;
-  display: block;
+  --global-accent-color: #9e2a2b;
 }
 
 html[data-theme=dark] {
+  color-scheme: dark;
   --global-bg-color: #1C1C1D;
   --global-code-bg-color: #2c3237;
   --global-text-color: #e8e8e8;
-  --global-text-color-light: #e8e8e8;
-  --global-theme-color: #2698BA;
-  --global-hover-color: #2698BA;
-  --global-footer-bg-color: #e8e8e8;
-  --global-footer-text-color: #1C1C1D;
-  --global-footer-link-color: #000000;
+  --global-text-color-light: #a8a8a8;
+  --global-theme-color: #4fb3c4;
+  --global-hover-color: #7cc8d5;
+  --global-footer-bg-color: #111112;
+  --global-footer-text-color: #c8c8c8;
+  --global-footer-link-color: #ffffff;
   --global-distill-app-color: #e8e8e8;
   --global-divider-color: #424246;
   --global-card-bg-color: #212529;
-}
-html[data-theme=dark] .fa-sun {
-  padding-left: 10px;
-  padding-top: 12px;
-  display: block;
-}
-html[data-theme=dark] .fa-moon {
-  display: none;
+  --global-accent-color: #ff8a80;
 }
 
 /******************************************************************************
@@ -306,13 +293,38 @@ blockquote {
 }
 
 #light-toggle {
-  padding: 0;
+  padding: 0.4rem 0.5rem;
+  margin-left: 0.75rem;
   border: 0;
   background-color: inherit;
   color: var(--global-text-color);
+  font-size: 1.05rem;
+  line-height: 1;
+  cursor: pointer;
 }
 #light-toggle:hover {
   color: var(--global-hover-color);
+}
+#light-toggle .fa-sun,
+html[data-theme=dark] #light-toggle .fa-moon {
+  display: none;
+}
+html[data-theme=dark] #light-toggle .fa-sun {
+  display: inline-block;
+}
+/* Phones: keep the toggle visible next to the menu button. */
+@media (max-width: 575.98px) {
+  #light-toggle {
+    order: 1;
+    margin-left: auto;
+  }
+  .navbar-toggler {
+    order: 2;
+    margin-left: 0.25rem !important;
+  }
+  .navbar-collapse {
+    order: 3;
+  }
 }
 
 .social {
@@ -1133,4 +1145,10 @@ html {
     position: static;
     margin-top: auto;
   }
+}
+
+/* Home page call-out (internship note) */
+.callout-note {
+  color: var(--global-accent-color);
+  font-weight: bold;
 }
