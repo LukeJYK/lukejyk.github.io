@@ -38,6 +38,26 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
+  // BibTeX: each "bib" button shows the entry below it and copies it.
+  document.querySelectorAll('.bib-button').forEach(function (button) {
+    var entry = button.closest('.pub-body') && button.closest('.pub-body').querySelector('pre.bibtex');
+    if (!entry) return;
+    button.addEventListener('click', function () {
+      var opening = entry.hidden;
+      entry.hidden = !opening;
+      button.setAttribute('aria-expanded', opening ? 'true' : 'false');
+      if (!opening || !navigator.clipboard) return;
+      navigator.clipboard.writeText(entry.textContent).then(function () {
+        button.textContent = 'copied \u2713';
+        button.classList.add('copied');
+        setTimeout(function () {
+          button.textContent = 'bib';
+          button.classList.remove('copied');
+        }, 1500);
+      }, function () { /* Copy blocked: the entry is still shown to copy by hand. */ });
+    });
+  });
+
   // Follow the system setting until the visitor picks a theme themselves.
   if (window.matchMedia) {
     var query = window.matchMedia('(prefers-color-scheme: dark)');

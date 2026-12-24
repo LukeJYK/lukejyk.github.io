@@ -23,6 +23,14 @@ Each page has its own copy of the `<head>`, nav bar and footer. A change to any 
 - Slides and papers: `assets/pdf/`.
 - When adding or removing a page, also update `sitemap.xml`.
 
+## Adding a paper
+
+Copy an existing `pub-row` block in `publications.html` (and in `index.html` if it is a selected publication), then update:
+
+- the venue badge (`<span class="venue-badge">SC'26</span>`) before the title;
+- the links row, keeping the `bib` button last;
+- the `<pre class="bibtex" hidden>` entry right after the links row. Take it from the publisher's record (for example `https://api.crossref.org/works/<DOI>`), and escape `&` as `&amp;` and `<` as `&lt;`.
+
 ## Preview locally
 
 ```sh
