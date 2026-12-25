@@ -49,6 +49,18 @@
     }
     </script>
 
+    <!-- Theme: apply the saved or system color scheme before the page paints -->
+    <script>
+      (function () {
+        var theme;
+        try { theme = localStorage.getItem('theme'); } catch (e) {}
+        if (theme !== 'dark' && theme !== 'light') {
+          theme = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.setAttribute('data-theme', theme);
+      })();
+    </script>
+
     <!-- Bootstrap & MDB -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.1/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha256-DF7Zhf293AJxJNTmh5zhoYYIMs2oXitRfBjY+9L//AY=" crossorigin="anonymous">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/mdbootstrap@4.20.0/css/mdb.min.css" integrity="sha256-jpjYvU3G3N6nrrBwXJoVEYI/0zw8htfFnhT9ljN3JJw=" crossorigin="anonymous" />
@@ -57,7 +69,7 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@5.15.4/css/all.min.css" integrity="sha256-mUZM63G8m73Mcidfrv5E+Y61y7a12O5mW4ezU3bxqW4=" crossorigin="anonymous">
 
     <!-- Styles -->
-    <link rel="stylesheet" href="/assets/css/main.css?v=2026122401">
+    <link rel="stylesheet" href="/assets/css/main.css?v=2026122402">
     <link rel="canonical" href="https://lukejyk.github.io/">
 
 
@@ -99,6 +111,12 @@
 
             </ul>
           </div>
+
+          <!-- Light/dark toggle -->
+          <button id="light-toggle" type="button" title="Switch to dark mode" aria-label="Switch to dark mode">
+            <i class="fas fa-moon" aria-hidden="true"></i>
+            <i class="fas fa-sun" aria-hidden="true"></i>
+          </button>
         </div>
       </nav>
     </header>
@@ -148,7 +166,7 @@
 <p>I am Yankai Jiang, a 4th-year Computer Engineering PhD student at Northeastern University, advised by Prof. <a target="_blank" href="https://coe.northeastern.edu/people/tiwari-devesh/" rel="noopener noreferrer">Devesh Tiwari</a>. I'm part of the <a target="_blank" href="https://goodwillcomputinglab.github.io/" rel="noopener noreferrer">Goodwill Lab</a>. My research focuses on cloud computing, sustainable computing and HPC. </p>
 <p>Previously I obtained my M.S. in Computer Engineering from <a target="_blank" href="https://www.mccormick.northwestern.edu/electrical-computer/" rel="noopener noreferrer">Northwestern University</a>,
 advised by Prof. <a target="_blank" href="http://pdinda.org/" rel="noopener noreferrer">Peter Dinda</a> and Prof. <a target="_blank" href="http://xinyuxing.org/" rel="noopener noreferrer">Xinyu Xing</a>. Prior to that, I graduated from <a target="_blank" href="https://en.xjtu.edu.cn/" rel="noopener noreferrer">Xi'an Jiaotong University</a> with B.E. in Automation. Also, I was a student from <a target="_blank" href="https://en.wikipedia.org/wiki/Special_Class_for_the_Gifted_Young" rel="noopener noreferrer">Special Class for the Gifted Young</a>.</p>
-<p><em style="color: #9e2a2b; font-weight: bold;">I am actively looking for Summer 2027 internship opportunities. Feel free to reach out!</em></p>
+<p><em class="callout-note">I am actively looking for Summer 2027 internship opportunities. Feel free to reach out!</em></p>
 
 <h5 id="news">News</h5>
 <ul class="news-list">
@@ -277,7 +295,7 @@ advised by Prof. <a target="_blank" href="http://pdinda.org/" rel="noopener nore
       </div>
     </footer>
     <!-- Scripts -->
-    <script defer src="/assets/js/common.js?v=20261220"></script>
+    <script defer src="/assets/js/common.js?v=2026122402"></script>
 
 
   </body>

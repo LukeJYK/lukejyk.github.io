@@ -17,7 +17,8 @@ The site is plain static HTML that GitHub Pages serves straight from `master`. T
 Each page has its own copy of the `<head>`, nav bar and footer. A change to any of these has to be made in every page.
 
 - Styles: `assets/css/main.css`. After editing it, bump the `?v=` number in each page's stylesheet link so browsers fetch the new file.
-- Script: `assets/js/common.js` opens and closes the nav menu on small screens. The site loads no other JavaScript besides the visitor map on the home page. After editing it, bump the `?v=` number in each page's script tag.
+- Script: `assets/js/common.js` opens and closes the nav menu on small screens and runs the light/dark toggle. A short inline script at the top of each page's `<head>` picks the starting theme (the visitor's saved choice, otherwise their system setting) so the page does not flash. The site loads no other JavaScript besides the visitor map on the home page. After editing `common.js`, bump the `?v=` number in each page's script tag.
+- Colors: light and dark palettes are the CSS variables at the top of `main.css` (`:root` and `html[data-theme=dark]`). Use those variables instead of fixed colors so both themes stay readable.
 - Images: `assets/img/`. Keep images at roughly twice their display size: publication thumbnails 600 px wide, autograph photos 700 px tall.
 - Slides and papers: `assets/pdf/`.
 - When adding or removing a page, also update `sitemap.xml`.

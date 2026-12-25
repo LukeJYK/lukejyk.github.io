@@ -1,12 +1,51 @@
-// Mobile nav menu: open and close the collapsed navbar.
 document.addEventListener('DOMContentLoaded', function () {
+  // Mobile nav menu: open and close the collapsed navbar.
   var toggler = document.querySelector('.navbar-toggler');
   var menu = document.getElementById('navbarNav');
-  if (!toggler || !menu) return;
+  if (toggler && menu) {
+    toggler.addEventListener('click', function () {
+      var open = menu.classList.toggle('show');
+      toggler.classList.toggle('collapsed', !open);
+      toggler.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  }
 
-  toggler.addEventListener('click', function () {
-    var open = menu.classList.toggle('show');
-    toggler.classList.toggle('collapsed', !open);
-    toggler.setAttribute('aria-expanded', open ? 'true' : 'false');
-  });
+  // Light/dark mode. The inline script in <head> sets the starting theme
+  // (saved choice, else the system setting) before the page paints.
+  var root = document.documentElement;
+  var themeButton = document.getElementById('light-toggle');
+
+  function applyTheme(theme) {
+    root.setAttribute('data-theme', theme);
+    if (themeButton) {
+      var label = theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode';
+      themeButton.setAttribute('aria-label', label);
+      themeButton.setAttribute('title', label);
+    }
+  }
+
+  function savedTheme() {
+    try { return localStorage.getItem('theme'); } catch (e) { return null; }
+  }
+
+  applyTheme(root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light');
+
+  if (themeButton) {
+    themeButton.addEventListener('click', function () {
+      var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      applyTheme(next);
+      try { localStorage.setItem('theme', next); } catch (e) {}
+    });
+  }
+
+  // Follow the system setting until the visitor picks a theme themselves.
+  if (window.matchMedia) {
+    var query = window.matchMedia('(prefers-color-scheme: dark)');
+    var onChange = function (e) {
+      var saved = savedTheme();
+      if (saved !== 'dark' && saved !== 'light') applyTheme(e.matches ? 'dark' : 'light');
+    };
+    if (query.addEventListener) query.addEventListener('change', onChange);
+    else if (query.addListener) query.addListener(onChange);
+  }
 });
