@@ -19,6 +19,7 @@
   --global-divider-color: rgba(0,0,0,.1);
   --global-card-bg-color: #ffffff;
   --global-accent-color: #9e2a2b;
+  --global-badge-bg-color: #1f6f78;
 }
 
 html[data-theme=dark] {
@@ -36,6 +37,7 @@ html[data-theme=dark] {
   --global-divider-color: #424246;
   --global-card-bg-color: #212529;
   --global-accent-color: #ff8a80;
+  --global-badge-bg-color: #1d6a73;
 }
 
 /******************************************************************************
@@ -1151,4 +1153,35 @@ html {
 .callout-note {
   color: var(--global-accent-color);
   font-weight: bold;
+}
+
+/* Publication venue badges and award tags */
+.venue-badge {
+  display: inline-block;
+  min-width: 4.6rem;
+  margin-right: 0.15rem;
+  padding: 1px 7px;
+  border-radius: 4px;
+  background-color: var(--global-badge-bg-color);
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1.5;
+  text-align: center;
+  vertical-align: 1px;
+  white-space: nowrap;
+}
+.award-badge {
+  display: inline-block;
+  margin: 2px 0;
+  padding: 0 7px;
+  border: 1px solid var(--global-accent-color);
+  border-radius: 4px;
+  color: var(--global-accent-color);
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.6;
+}
+.award-badge i {
+  color: inherit;
 }
