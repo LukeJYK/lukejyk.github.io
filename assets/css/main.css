@@ -1185,3 +1185,31 @@ html {
 .award-badge i {
   color: inherit;
 }
+
+/* BibTeX: "bib" button in the link row and the entry it reveals */
+.pub-body {
+  min-width: 0;
+}
+.bib-button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--global-theme-color);
+  font: inherit;
+  cursor: pointer;
+}
+.bib-button:hover {
+  text-decoration: underline;
+}
+.bib-button.copied {
+  color: var(--global-text-color-light);
+}
+pre.bibtex {
+  margin: 0.5rem 0 0.25rem;
+  padding: 8px 12px;
+  overflow-x: auto;
+  white-space: pre;
+  font-size: 0.75rem;
+  line-height: 1.5;
+  color: var(--global-text-color);
+}
