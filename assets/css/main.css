@@ -1116,3 +1116,21 @@ html {
 .tribute-closing {
   font-style: italic;
 }
+
+/* Small screens: the footer sits at the end of the page instead of staying
+   fixed over the content. */
+@media (max-width: 576px) {
+  body {
+    padding-bottom: 0;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+  }
+  body > .container {
+    margin-bottom: 2rem;
+  }
+  footer.fixed-bottom {
+    position: static;
+    margin-top: auto;
+  }
+}
