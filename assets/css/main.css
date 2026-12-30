@@ -261,11 +261,11 @@ blockquote {
 #light-toggle:hover {
   color: var(--global-hover-color);
 }
-#light-toggle .fa-sun,
-html[data-theme=dark] #light-toggle .fa-moon {
+#light-toggle .icon-sun,
+html[data-theme=dark] #light-toggle .icon-moon {
   display: none;
 }
-html[data-theme=dark] #light-toggle .fa-sun {
+html[data-theme=dark] #light-toggle .icon-sun {
   display: inline-block;
 }
 /* Phones: keep the toggle visible next to the menu button. */
@@ -289,11 +289,11 @@ html[data-theme=dark] #light-toggle .fa-sun {
 .social .contact-icons {
   font-size: 2rem;
 }
-.social .contact-icons a i::before {
+.social .contact-icons a .icon {
   color: var(--global-text-color);
   transition-property: all 0.2s ease-in-out;
 }
-.social .contact-icons a:hover i::before {
+.social .contact-icons a:hover .icon {
   color: var(--global-theme-color);
 }
 .social .contact-note {
@@ -751,7 +751,7 @@ html {
   font-weight: 600;
   line-height: 1.6;
 }
-.award-badge i {
+.award-badge .icon {
   color: inherit;
 }
 
@@ -781,4 +781,44 @@ pre.bibtex {
   font-size: 0.75rem;
   line-height: 1.5;
   color: var(--global-text-color);
+}
+
+/* Icons: Font Awesome Free 5.15.4 SVGs inlined in the pages
+   (https://fontawesome.com/license/free, icons CC BY 4.0). Each icon is
+   1em tall and as wide as its glyph was in the icon font. */
+.icon {
+  display: inline-block;
+  height: 1em;
+  overflow: visible;
+  vertical-align: -0.125em;
+}
+.icon-award {
+  width: 0.75em;
+}
+.icon-building {
+  width: 0.875em;
+}
+.icon-envelope {
+  width: 1em;
+}
+.icon-github {
+  width: 0.96875em;
+}
+.icon-graduation-cap {
+  width: 1.25em;
+}
+.icon-linkedin {
+  width: 0.875em;
+}
+.icon-linkedin-in {
+  width: 0.875em;
+}
+.icon-moon {
+  width: 1em;
+}
+.icon-sun {
+  width: 1em;
+}
+.icon.icon-fw {
+  width: 1.25em;
 }
