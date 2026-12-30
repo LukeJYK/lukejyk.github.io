@@ -35,6 +35,20 @@ Copy an existing `pub-row` block in `publications.html` (and in `index.html` if 
 - the links row, keeping the `bib` button last;
 - the `<pre class="bibtex" hidden>` entry right after the links row. Take it from the publisher's record (for example `https://api.crossref.org/works/<DOI>`), and escape `&` as `&amp;` and `<` as `&lt;`.
 
+## Checks
+
+Every pull request and every push to `master` runs `.github/workflows/check-site.yml`:
+
+- `scripts/check-site.py` fails if a link or image on this site points at a missing file, if the nav bar differs between pages, if pages load `main.css` or `common.js` with different `?v=` versions, or if `sitemap.xml` is out of date.
+- [html-validate](https://html-validate.org/) checks the markup, with the rules in `.htmlvalidate.json`.
+
+Run them locally before pushing:
+
+```sh
+python3 scripts/check-site.py
+npx html-validate *.html
+```
+
 ## Preview locally
 
 ```sh

@@ -1,0 +1,9 @@
+{
+  "extends": ["html-validate:recommended"],
+  "rules": {
+    "void-style": "off",
+    "long-title": "off",
+    "no-inline-style": "off",
+    "meta-refresh": "off"
+  }
+}
