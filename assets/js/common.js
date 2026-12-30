@@ -58,6 +58,29 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   });
 
+  // Email: the page shows "name [at] domain" to deter scrapers; the copy
+  // button puts the real address on the clipboard. If copying is blocked,
+  // it shows the real address instead so it can be selected by hand.
+  var copyEmail = document.querySelector('.copy-email');
+  if (copyEmail) {
+    copyEmail.addEventListener('click', function () {
+      var address = copyEmail.getAttribute('data-user') + '@' + copyEmail.getAttribute('data-domain');
+      var showAddress = function () {
+        var text = document.querySelector('.email-text');
+        if (text) text.textContent = address;
+      };
+      if (!navigator.clipboard) { showAddress(); return; }
+      navigator.clipboard.writeText(address).then(function () {
+        copyEmail.textContent = 'copied \u2713';
+        copyEmail.classList.add('copied');
+        setTimeout(function () {
+          copyEmail.textContent = 'copy';
+          copyEmail.classList.remove('copied');
+        }, 1500);
+      }, showAddress);
+    });
+  }
+
   // Follow the system setting until the visitor picks a theme themselves.
   if (window.matchMedia) {
     var query = window.matchMedia('(prefers-color-scheme: dark)');
