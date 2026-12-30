@@ -20,7 +20,10 @@ Each page has its own copy of the `<head>`, nav bar and footer. A change to any 
 - Script: `assets/js/common.js` opens and closes the nav menu on small screens and runs the light/dark toggle. A short inline script at the top of each page's `<head>` picks the starting theme (the visitor's saved choice, otherwise their system setting) so the page does not flash. The site loads no other JavaScript besides the visitor map on the home page. After editing `common.js`, bump the `?v=` number in each page's script tag.
 - Colors: light and dark palettes are the CSS variables at the top of `main.css` (`:root` and `html[data-theme=dark]`). Use those variables instead of fixed colors so both themes stay readable.
 - Icons: inline SVGs from Font Awesome Free 5.15.4 (icons CC BY 4.0). To add one, copy the `<path>` from `https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@5.15.4/svgs/<solid|regular|brands>/<name>.svg` into `<svg class="icon icon-<name>" viewBox="…" aria-hidden="true" focusable="false">`, and add an `.icon-<name>` width (viewBox width ÷ 512, in em) to `main.css`.
-- Images: `assets/img/`. Keep images at roughly twice their display size: publication thumbnails 600 px wide, autograph photos 700 px tall.
+- Images: `assets/img/`, saved as WebP. Keep images at roughly twice their display size: publication thumbnails 600 px wide, autograph photos 700 px tall. Convert with `cwebp` (`brew install webp`):
+  - figures, diagrams and logos: `cwebp -near_lossless 60 -z 9 in.png -o out.webp`
+  - photos: `cwebp -q 85 -m 6 in.jpg -o out.webp`
+  - `prof_pic.jpg` stays as JPEG too, because link previews (Open Graph, Twitter, schema.org) point at it.
 - Slides and papers: `assets/pdf/`.
 - When adding or removing a page, also update `sitemap.xml`.
 
