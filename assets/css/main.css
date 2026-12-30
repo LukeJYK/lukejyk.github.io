@@ -888,3 +888,37 @@ main#content:focus {
 .copy-email.copied {
   color: var(--global-text-color-light);
 }
+
+/* Publications page: filter buttons */
+.pub-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 12px 10px;
+}
+.pub-filters[hidden] {
+  display: none;
+}
+.pub-filter {
+  padding: 2px 12px;
+  border: 1px solid var(--global-divider-color);
+  border-radius: 999px;
+  background: none;
+  color: var(--global-text-color);
+  font: inherit;
+  font-size: 0.85rem;
+  line-height: 1.6;
+  cursor: pointer;
+}
+.pub-filter:hover {
+  border-color: var(--global-theme-color);
+  color: var(--global-theme-color);
+}
+.pub-filter[aria-pressed="true"] {
+  border-color: var(--global-badge-bg-color);
+  background-color: var(--global-badge-bg-color);
+  color: #ffffff;
+}
+.pub-row[hidden] {
+  display: none;
+}

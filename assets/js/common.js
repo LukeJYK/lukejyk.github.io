@@ -81,6 +81,42 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
+  // Publications page: filter by first author / conference / workshop.
+  // The bar stays hidden without JavaScript. A link such as
+  // publications.html#first-author opens with that filter applied.
+  var filterBar = document.querySelector('.pub-filters');
+  if (filterBar) {
+    var rows = document.querySelectorAll('.pub-row');
+    var buttons = filterBar.querySelectorAll('.pub-filter');
+    var matches = function (row, filter) {
+      if (filter === 'first-author') return row.hasAttribute('data-first-author');
+      if (filter === 'conference' || filter === 'workshop') return row.getAttribute('data-type') === filter;
+      return true;
+    };
+    var applyFilter = function (filter) {
+      rows.forEach(function (row) { row.hidden = !matches(row, filter); });
+      buttons.forEach(function (b) {
+        b.setAttribute('aria-pressed', b.getAttribute('data-filter') === filter ? 'true' : 'false');
+      });
+    };
+    buttons.forEach(function (b) {
+      var filter = b.getAttribute('data-filter');
+      var count = Array.prototype.filter.call(rows, function (row) { return matches(row, filter); }).length;
+      b.textContent += ' (' + count + ')';
+      b.addEventListener('click', function () {
+        applyFilter(filter);
+        if (history.replaceState) history.replaceState(null, '', filter === 'all' ? location.pathname : '#' + filter);
+      });
+    });
+    filterBar.hidden = false;
+    var filterFromHash = function () {
+      var fromHash = location.hash.slice(1);
+      if (filterBar.querySelector('[data-filter="' + fromHash + '"]')) applyFilter(fromHash);
+    };
+    filterFromHash();
+    window.addEventListener('hashchange', filterFromHash);
+  }
+
   // Follow the system setting until the visitor picks a theme themselves.
   if (window.matchMedia) {
     var query = window.matchMedia('(prefers-color-scheme: dark)');
