@@ -46,7 +46,7 @@
     <!-- Icons: Font Awesome Free 5.15.4 by @fontawesome, inlined as SVG. License: https://fontawesome.com/license/free (icons CC BY 4.0) -->
 
     <!-- Styles -->
-    <link rel="stylesheet" href="/assets/css/main.css?v=2026123006">
+    <link rel="stylesheet" href="/assets/css/main.css?v=2026123007">
     <link rel="canonical" href="https://lukejyk.github.io/publications.html">
 
 
@@ -109,9 +109,16 @@
         <article>
           <div class="post-content">
 
+<div class="pub-filters" role="group" aria-label="Filter publications" hidden>
+  <button type="button" class="pub-filter" data-filter="all" aria-pressed="true">All</button>
+  <button type="button" class="pub-filter" data-filter="first-author" aria-pressed="false">First author</button>
+  <button type="button" class="pub-filter" data-filter="conference" aria-pressed="false">Conference</button>
+  <button type="button" class="pub-filter" data-filter="workshop" aria-pressed="false">Workshop</button>
+</div>
+
 <section class="fancy-section">
 
-<div class="row pub-row">
+<div class="row pub-row" data-type="conference">
     <div class="col-md-12" style="display: flex;">
         <div class="pub-num">
             <strong>C1.</strong>
@@ -150,7 +157,7 @@
     </div>
   </div>
 
-<div class="row pub-row">
+<div class="row pub-row" data-type="conference" data-first-author>
     <div class="col-md-12" style="display: flex;">
         <div class="pub-num">
             <strong>C2.</strong>
@@ -194,7 +201,7 @@
     </div>
   </div>
 
-<div class="row pub-row">
+<div class="row pub-row" data-type="conference">
     <div class="col-md-12" style="display: flex;">
         <div class="pub-num">
             <strong>C3.</strong>
@@ -232,7 +239,7 @@
     </div>
   </div>
 
- <div class="row pub-row">
+ <div class="row pub-row" data-type="conference" data-first-author>
     <div class="col-md-12" style="display: flex;">
         <div class="pub-num">
             <strong>C4.</strong>
@@ -276,7 +283,7 @@
     </div>
   </div>
 
- <div class="row pub-row">
+ <div class="row pub-row" data-type="conference">
     <div class="col-md-12" style="display: flex;">
         <div class="pub-num">
             <strong>C5.</strong>
@@ -326,7 +333,7 @@
         </div>
     </div>
   </div>
-  <div class="row pub-row">
+  <div class="row pub-row" data-type="conference" data-first-author>
       <div class="col-md-12" style="display: flex;">
           <div class="pub-num">
               <strong>C6.</strong>
@@ -370,7 +377,7 @@
       </div>
   </div>
 
-  <div class="row pub-row">
+  <div class="row pub-row" data-type="conference" data-first-author>
     <div class="col-md-12" style="display: flex;">
         <div class="pub-num">
             <strong>C7.</strong>
@@ -417,7 +424,7 @@
     </div>
   </div>
 
-  <div class="row pub-row">
+  <div class="row pub-row" data-type="conference">
     <div class="col-md-12" style="display: flex;">
         <div class="pub-num">
             <strong>C8.</strong>
@@ -461,7 +468,7 @@
     </div>
   </div>
 
-  <div class="row pub-row">
+  <div class="row pub-row" data-type="conference">
     <div class="col-md-12" style="display: flex;">
         <div class="pub-num">
             <strong>C9.</strong>
@@ -502,7 +509,7 @@
     </div>
   </div>
 
-  <div class="row pub-row">
+  <div class="row pub-row" data-type="conference">
     <div class="col-md-12" style="display: flex;">
         <div class="pub-num">
             <strong>C10.</strong>
@@ -543,7 +550,7 @@
     </div>
   </div>
 
-  <div class="row pub-row">
+  <div class="row pub-row" data-type="workshop">
     <div class="col-md-12" style="display: flex;">
         <div class="pub-num">
             <strong>W11.</strong>
@@ -586,7 +593,7 @@
     </div>
   </div>
 
-  <div class="row pub-row">
+  <div class="row pub-row" data-type="workshop">
     <div class="col-md-12" style="display: flex;">
         <div class="pub-num">
             <strong>W12.</strong>
@@ -626,7 +633,7 @@
     </div>
   </div>
 
-	<div class="row pub-row">
+	<div class="row pub-row" data-type="workshop">
     <div class="col-md-12" style="display: flex;">
         <div class="pub-num">
             <strong>W13.</strong>
@@ -678,7 +685,7 @@
       </div>
     </footer>
     <!-- Scripts -->
-    <script defer src="/assets/js/common.js?v=2026123006"></script>
+    <script defer src="/assets/js/common.js?v=2026123007"></script>
 
   </body>
 </html>
