@@ -822,3 +822,48 @@ pre.bibtex {
 .icon.icon-fw {
   width: 1.25em;
 }
+
+/* Keyboard users: a "Skip to main content" link that appears on first Tab. */
+.skip-link {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 2000;
+  padding: 8px 14px;
+  border-radius: 4px;
+  background-color: var(--global-theme-color);
+  color: #ffffff;
+  font-weight: 600;
+  transform: translateY(-200%);
+}
+.skip-link:focus {
+  transform: none;
+  color: #ffffff;
+}
+html[data-theme=dark] .skip-link,
+html[data-theme=dark] .skip-link:focus {
+  background-color: var(--global-badge-bg-color);
+}
+main#content {
+  scroll-margin-top: 66px;
+}
+main#content:focus {
+  outline: none;
+}
+
+/* Visitors who ask their system for less motion: no smooth scrolling,
+   lifting photos or animated transitions. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+  .autograph-photo:hover {
+    transform: none;
+  }
+}
