@@ -822,3 +822,50 @@ pre.bibtex {
 .icon.icon-fw {
   width: 1.25em;
 }
+
+/* Printing: always print with the light palette (dark mode would print
+   light gray text on white paper) and leave out screen-only controls. */
+@media print {
+  html[data-theme=dark] {
+    color-scheme: light;
+    --global-bg-color: #ffffff;
+    --global-code-bg-color: rgba(31, 111, 120, 0.08);
+    --global-text-color: #000000;
+    --global-text-color-light: #555555;
+    --global-theme-color: #1f6f78;
+    --global-hover-color: #1f6f78;
+    --global-divider-color: rgba(0, 0, 0, 0.1);
+    --global-accent-color: #9e2a2b;
+    --global-badge-bg-color: #1f6f78;
+  }
+  body {
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+    background: #ffffff;
+  }
+  .navbar,
+  #light-toggle,
+  footer,
+  .visitor-map,
+  .social,
+  .bib-button,
+  .pub-meta strong:has(+ .bib-button),
+  .bib-button + strong,
+  pre.bibtex {
+    display: none !important;
+  }
+  main#content {
+    margin-top: 0 !important;
+  }
+  .venue-badge {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .pub-row,
+  .edu-row,
+  .entry-row,
+  .news-list li,
+  .autograph-card {
+    break-inside: avoid;
+  }
+}
