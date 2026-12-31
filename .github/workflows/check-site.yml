@@ -1,0 +1,25 @@
+name: Check site
+
+on:
+  pull_request:
+  push:
+    branches: [master]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Links, nav bar, asset versions and sitemap
+        run: python3 scripts/check-site.py
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+
+      - name: Validate HTML
+        run: npx --yes html-validate@9.7.2 *.html
